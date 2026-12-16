@@ -395,13 +395,11 @@ def score(jd_text, resume_text, resume_structured=None):
     result = {
         "score": score_value,
         "risk_level": risk,
-        "thresholds": {"low": RISK_LOW, "medium": RISK_MEDIUM},
+        "matched": sorted(matched),
+        "partial": sorted(partial),
+        "missing": sorted(missing),
         "components": {
-            "keyword_match": {
-                "earned": round(earned, 2),
-                "possible": round(total_weight, 2),
-                "contribution": round(keyword_match_score, 2),
-            },
+            "keyword_match": {"contribution": round(keyword_match_score, 2)},
             "required_coverage": {
                 "matched": required_matched,
                 "total": required_total,
@@ -409,38 +407,14 @@ def score(jd_text, resume_text, resume_structured=None):
             },
             "title_alignment": {
                 "overlap": round(title_overlap, 3),
-                "fallback": title_fallback,
-                "title_used": title_used,
                 "contribution": round(title_score, 2),
             },
         },
-        "score_formula": (
-            f"round({KEYWORD_WEIGHT}*(earned/possible) + {REQUIRED_WEIGHT}*(req_matched/req_total) "
-            f"+ {TITLE_WEIGHT}*title_overlap, 0)"
-        ),
-        "weight_rules": {
-            "required": WEIGHT_REQUIRED,
-            "title_or_repeated": WEIGHT_TITLE_OR_REPEATED,
-            "nice": WEIGHT_NICE,
-            "max_not_sum": True,
-        },
-        "credit_rules": {
-            "matched": CREDIT_MATCHED,
-            "partial": CREDIT_PARTIAL,
-            "missing": CREDIT_MISSING,
-            "cap_per_keyword": 1.0,
-        },
-        "matched": sorted(matched),
-        "partial": sorted(partial),
-        "missing": sorted(missing),
-        "keywords": keywords,
+        "ats_safety": safety,
         "anti_stuffing": {
             "threshold": STUFFING_THRESHOLD,
             "flagged": flagged,
-            "counts": stuffing,
         },
-        "ats_safety": safety,
-        "deterministic": True,
     }
     return result
 
