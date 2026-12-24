@@ -1,0 +1,19 @@
+﻿# Dependencies
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Skills CLI
+.agents/
+skills-lock.json
+skills-npm-lock.json
+
+# Environment
+.env
+.env.local
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

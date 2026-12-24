@@ -1,0 +1,20 @@
+{
+  "name": "sooraj-suresh-skills",
+  "version": "1.0.0",
+  "description": "A collection of reusable agent skills for coding assistants",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sooraj-Suresh-Dev/Skills"
+  },
+  "engines": {
+    "node": ">=22.20"
+  },
+  "keywords": [
+    "skills",
+    "agent-skills",
+    "cv-editor",
+    "resume"
+  ]
+}
