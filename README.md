@@ -37,7 +37,7 @@ Given a job description (JD) and a resume, `cv-editor` produces a tailored resum
 * **Preserves the original DOCX formatting** — edits only the text of existing paragraphs/runs; never overwrites the original
 * **Reports a deterministic ATS match score** with a clear breakdown (baseline → final), not LLM judgment
 
-See `SKILL.md` for the full manifest (how to run, hard rules, file structure).
+See `skills/cv-editor/SKILL.md` for the full manifest (how to run, hard rules, file structure).
 
 ## Requirements
 
